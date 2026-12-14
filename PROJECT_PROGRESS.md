@@ -7,7 +7,7 @@ Mark a task `[x]` only when it meets the completion criteria of its phase.
 | Phase | Done | Total |
 |---|---|---|
 | Already in place | 10 | 10 |
-| 1. Fix bugs and technical issues | 1 | 11 |
+| 1. Fix bugs and technical issues | 3 | 11 |
 | 2. Complete unfinished features | 0 | 9 |
 | 3. Missing core functionality | 0 | 9 |
 | 4. Backend and database | 0 | 10 |
@@ -15,7 +15,7 @@ Mark a task `[x]` only when it meets the completion criteria of its phase.
 | 6. Testing, optimisation, security | 0 | 6 |
 | 7. Production preparation | 0 | 5 |
 
-**Next step:** finish task 1.11. The tests are written; CI still has to run on GitHub.
+**Next step:** task 1.5, menu and tab behaviour.
 
 ## Already in place
 
@@ -34,15 +34,15 @@ Mark a task `[x]` only when it meets the completion criteria of its phase.
 
 - [x] 1.1 Commit and push everything (P0)
 - [ ] 1.2 Baseline: Flutter setup, analyze, device check (P0)
-- [ ] 1.3 Back button (P0)
-- [ ] 1.4 Logout (P0)
+- [ ] 1.3 Back button (P0): fixed and tested, still to be tried on an Android phone
+- [x] 1.4 Logout (P0)
 - [ ] 1.5 Menu and tab behaviour (P1)
 - [ ] 1.6 Controller lifetimes (P1)
 - [ ] 1.7 Layout on small screens and behind the bottom bar (P1)
 - [ ] 1.8 Arabic price tabs and button colours (P1)
 - [ ] 1.9 Spelling and mock figures (P2)
 - [ ] 1.10 Remove unused code and format (P2)
-- [ ] 1.11 First tests and CI (P1)
+- [x] 1.11 First tests and CI (P1)
 
 ## Phase 2: Complete unfinished features
 

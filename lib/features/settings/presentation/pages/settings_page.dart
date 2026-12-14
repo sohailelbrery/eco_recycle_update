@@ -123,8 +123,10 @@ class SettingsPage extends StatelessWidget {
 
     if (result == true) {
       // TODO: clear auth/session if you have it.
+      // Settings sits inside the menu's own navigator, which has no Sign In.
       Navigator.of(
         context,
+        rootNavigator: true,
       ).pushNamedAndRemoveUntil(AppRoutes.signIn, (_) => false);
     }
   }

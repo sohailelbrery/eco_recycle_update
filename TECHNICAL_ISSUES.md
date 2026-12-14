@@ -10,7 +10,7 @@ How to read this document:
 ## 1. Critical (P0)
 
 ### T-01: Most of the project is not committed to git
-**Confirmed. Task 1.1**
+**Fixed on 14 December 2026.** Task 1.1
 
 - `main` and `origin/main` both point to commit `946dd8d` from December 2025, which has 13 files under `lib/`.
 - 40 new files, mostly under `lib/`, are staged but not committed. Others, including `menu_navigator.dart` and `sections_page.dart`, are not tracked at all.
@@ -19,14 +19,14 @@ How to read this document:
 Losing this folder would lose nearly the whole app, and a fresh clone cannot build a working version. **Fix:** commit and push everything before touching any code.
 
 ### T-02: Logout opens the Sections page instead of Sign In
-**Confirmed. Task 1.4** — [settings_page.dart:126](lib/features/settings/presentation/pages/settings_page.dart#L126)
+**Fixed on 14 December 2026**, covered by `test/features/settings/logout_test.dart`. Task 1.4 — [settings_page.dart:126](lib/features/settings/presentation/pages/settings_page.dart#L126)
 
 `_confirmLogout` calls `Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.signIn, ...)`. Settings lives inside `MenuNavigator`, so this finds the nested navigator. Its `_buildRoute` has no `/sign-in` case and falls through to `SectionsPage` ([menu_navigator.dart:91](lib/app/menu_navigator.dart#L91)).
 
 **Fix:** use `Navigator.of(context, rootNavigator: true)`, and clear the session once one exists.
 
 ### T-03: System back on the Home tab appears to freeze the app
-**Traced. Tasks 1.2, 1.3** — [main_shell.dart:80](lib/app/main_shell.dart#L80)
+**Fixed on 14 December 2026**, covered by `test/app/back_navigation_test.dart`. A test confirmed the endless loop before the fix. Still to be tried on an Android phone. Tasks 1.2, 1.3 — [main_shell.dart:80](lib/app/main_shell.dart#L80)
 
 `MainShell` sets `PopScope(canPop: false)`. On tab 0, `_handleBack` calls `maybePop()` on the same navigator. That pop is blocked by the same `PopScope`, which calls `_handleBack` again, with no exit condition. Because each step only waits on microtasks, the UI thread would never be released.
 
@@ -46,7 +46,7 @@ Google Play rejects debug-signed builds. **Fix:** create a release keystore and 
 
 | ID | Priority | Status | Problem | Location | Fix | Task |
 |---|---|---|---|---|---|---|
-| T-06 | P1 | Traced | Back inside a menu page (e.g. Settings) jumps to Home. The `PopScope` in `MainShell` and the one in `MenuNavigator` both attach to the shell's route, so both handlers run | [main_shell.dart:90](lib/app/main_shell.dart#L90), [menu_navigator.dart:109](lib/app/menu_navigator.dart#L109) | One `PopScope` in the shell that asks the menu navigator first | 1.3 |
+| T-06 | P1 | Fixed 14 Dec 2026 | Back inside a menu page (e.g. Settings) jumps to Home. The `PopScope` in `MainShell` and the one in `MenuNavigator` both attach to the shell's route, so both handlers run | [main_shell.dart:90](lib/app/main_shell.dart#L90), [menu_navigator.dart:109](lib/app/menu_navigator.dart#L109) | One `PopScope` in the shell that asks the menu navigator first | 1.3 |
 | T-07 | P1 | Confirmed | The Categories back arrow does nothing when opened from Home or Add Waste. It is the root of the menu navigator and `onBack` is not passed | [menu_navigator.dart:70](lib/app/menu_navigator.dart#L70) | Pass `onBack: _maybePopOrExit` | 1.5 |
 | T-08 | P2 | Confirmed | The Menu tab can reopen on the last page, although a comment says it always starts at Sections. The widget key does not change, so the old state is kept | [main_shell.dart:45](lib/app/main_shell.dart#L45) | Reset the nested navigator explicitly | 1.5 |
 | T-09 | P2 | Confirmed | After opening My Recycled from Home, tapping the same tab is ignored and the page offers no way to reach the collected view | [main_shell.dart:43](lib/app/main_shell.dart#L43) | Reset on re-tap; add a visible switch | 1.5, 2.6 |
