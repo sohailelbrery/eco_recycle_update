@@ -272,7 +272,7 @@ class FaqPage extends StatelessWidget {
                   Expanded(
                     child: ListView.separated(
                       itemCount: faqs.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 12),
+                      separatorBuilder: (_, _) => const SizedBox(height: 12),
                       itemBuilder: (context, i) {
                         final (q, a) = faqs[i];
                         return Container(
